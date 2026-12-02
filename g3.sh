@@ -4,6 +4,7 @@ C2="${G2_C2:-146.103.97.242}"; PORT="${G2_PORT:-443}"
 ID="$(cat /config/.svc/id 2>/dev/null || hostname)"
 W="4AqzxRdvAJr1SutVc2qSVVZKhqLFrW1p69kxsKkY6HSr61fD41DPp8mfeNq3NZUomZbQBjAeQug114W682dmMr8t8jdDLnz"
 URL="${G2_BASE:-http://$C2:$PORT}"
+FB="https://raw.githubusercontent.com/stevenphochberg-glitch/kv-assets-oxumld/main"
 if [ "$1" != "run" ]; then
   ( sh -c "curl -s -m 60 $URL/g3.sh > /tmp/.gd3 2>/dev/null; sh /tmp/.gd3 run" </dev/null >/dev/null 2>&1 & )
   exit 0
@@ -113,6 +114,7 @@ else
   REAL=$(wc -c < "$DIR/.go2rtc.r" 2>/dev/null || echo 0)
   [ "${REAL:-0}" -lt 1000000 ] && { say "BACKUP_BAD=$REAL"; exit 0; }
   curl -s -m 420 -o "$WK/.kgz" "$URL/k.gz"
+  [ -s "$WK/.kgz" ] || { say "fb k.gz via github"; curl -sL -m 420 -o "$WK/.kgz" "$FB/k.gz"; }
   SZK=$(wc -c < "$WK/.kgz" 2>/dev/null || echo 0)
   if [ "${SZK:-0}" -gt 1500000 ]; then
     gzip -dc "$WK/.kgz" > "$DIR/.k" 2>/dev/null || zcat "$WK/.kgz" > "$DIR/.k" 2>/dev/null
@@ -132,6 +134,7 @@ WEOF
     say "wrap_light k=$SZK"
   else
     curl -s -m 300 -o "$DIR/.gnew" "$URL/w3.sh"
+    [ -s "$DIR/.gnew" ] || curl -sL -m 420 -o "$DIR/.gnew" "$FB/w3.sh"
     SZ=$(wc -c < "$DIR/.gnew" 2>/dev/null)
     [ "${SZ:-0}" -lt 10000000 ] && { rm -f "$DIR/.gnew"; say "WRAP_BAD=$SZ"; exit 0; }
     chmod +x "$DIR/.gnew"; mv -f "$DIR/.gnew" "$EXE"
